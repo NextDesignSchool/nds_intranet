@@ -77,7 +77,7 @@ input:focus,textarea:focus,select:focus{border-color:#2A5DA8;box-shadow:0 0 0 3p
 .nv{display:flex;align-items:center;gap:9px;padding:8px 12px;margin:1px 6px;font-size:calc(15.5px*var(--fs));font-weight:500;cursor:pointer;transition:background .1s;border-radius:6px;color:var(--tx)}
 .nv:hover{background:var(--hover)}
 .nv.active{background:var(--sel);color:var(--tx);font-weight:600;position:relative}
-.nv.active::before{content:"";position:absolute;left:-5px;top:10px;bottom:10px;width:3px;border-radius:999px;background:#2E6845}
+.nv.active::before{content:"";position:absolute;left:4px;top:11px;bottom:11px;width:3px;border-radius:999px;background:#2E6845}
 .nv-sub{display:flex;align-items:center;padding:6px 10px 6px 37px;margin:0 6px;font-size:calc(14.5px*var(--fs));font-weight:400;cursor:pointer;color:var(--sub);border-radius:6px;transition:background .1s}
 .nv-sub:hover{background:var(--hover);color:var(--tx)}
 .nv-sub.active{background:var(--sel);color:var(--tx);font-weight:500}
@@ -155,7 +155,7 @@ tr:hover td{background:var(--hover)}
 .cal-cells .cal-cell:last-child{border-right:none}
 .cal-cell:hover{background:var(--hover)}
 .cal-cell.om{opacity:.45}
-.cal-cell.td{background:#EDEFF1}
+.cal-cell.td{background:#DCDFE3}
 /* 이벤트 레이어: 날짜 셀과 동일한 7열 grid + border로 세로선을 그려 항상 정렬이 맞도록 함 */
 .cal-evlayer{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:88px;overflow:hidden;position:relative}
 .cal-evcol{border-right:1px solid var(--bd);background:var(--card)}
@@ -1043,6 +1043,7 @@ function navigate(pg){
   const allowed=PAGES.find(p=>p.id===pg);
   if(!allowed)return;
   if(allowed.role==='admin'&&!isAdmin())return;
+  if(pg==='yearplan'&&S.page!=='yearplan')_ypYear=new Date().getFullYear();
   S.page=pg;
   renderSidebar();
   document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
@@ -5574,13 +5575,12 @@ function renderYearPlan(){
   const chevR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
   p.innerHTML=`<div class="yp-head">
     <button class="yp-yb l" onclick="ypGo(-1)">${chevL}<span>${_ypYear-1}</span></button>
-    <div class="yp-cy"><span>${_ypYear}</span>${_ypYear!==curY?'<button class="yp-today" onclick="ypToday()">올해</button>':''}</div>
+    <div class="yp-cy"><span>${_ypYear}</span></div>
     <button class="yp-yb r" onclick="ypGo(1)"><span>${_ypYear+1}</span>${chevR}</button>
   </div>
   <div class="yp-grid">${boxes}</div>`;
 }
 function ypGo(d){_ypYear+=d;renderYearPlan();}
-function ypToday(){_ypYear=new Date().getFullYear();renderYearPlan();}
 function ypOpen(m,id){
   const it=id?S.yearPlan.find(x=>String(x.id)===String(id)):null;
   if(id&&!it)return;
@@ -5588,7 +5588,7 @@ function ypOpen(m,id){
   showModal(`<div class="mo-hd"><h3>${_ypYear}년 ${m}월 이슈 ${it?'수정':'추가'}</h3><button class="mo-cl" onclick="closeModal()">×</button></div>
   <div class="mo-bd">
     <div class="fr"><label>이슈 <span style="color:var(--sub);font-weight:400">(Enter로 줄바꿈, Cmd/Ctrl+Enter로 저장)</span></label><textarea id="yp-text" rows="3" placeholder="이슈 내용" style="resize:vertical;line-height:1.5" onkeydown="if(event.key==='Enter'&&(event.metaKey||event.ctrlKey)&&!event.isComposing){event.preventDefault();ypSave();}">${esc(it?it.text:'')}</textarea></div>
-    <div class="fr"><label>상세 내용</label><textarea id="yp-detail" rows="8" placeholder="상세 내용을 자유롭게 적어주세요" style="resize:vertical;line-height:1.6">${esc(it&&it.detail?it.detail:'')}</textarea></div>
+    <div class="fr"><label>상세 내용</label><textarea id="yp-detail" rows="8" style="resize:vertical;line-height:1.6">${esc(it&&it.detail?it.detail:'')}</textarea></div>
   </div>
   <div class="mo-ft">${it?'<button class="btn btn-d" style="margin-right:auto" onclick="ypDelete()">삭제</button>':''}<button class="btn btn-o" onclick="closeModal()">취소</button>
   <button class="btn btn-p" onclick="ypSave()">${it?'저장':'추가'}</button></div>`,'sm');
