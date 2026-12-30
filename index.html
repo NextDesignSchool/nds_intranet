@@ -42,7 +42,7 @@ button{font-family:inherit;cursor:pointer;border:none;outline:none}
 @keyframes spinLoader{to{transform:rotate(360deg)}}
 input,textarea,select{font-family:inherit;outline:none;border:1px solid var(--bd);border-radius:var(--r-sm);padding:8px 11px;width:100%;font-size:calc(13.5px*var(--fs));color:var(--tx);background:#fff;transition:border-color .15s;letter-spacing:-0.02em}
 select{-webkit-appearance:none;appearance:none;padding-right:calc(var(--sel-x,11px) + 20px);background-color:#fff;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7076' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>")!important;background-repeat:no-repeat!important;background-size:12px 12px!important;background-position:right var(--sel-x,11px) center!important}
-input:focus,textarea:focus,select:focus{border-color:var(--sub);box-shadow:none}
+input:focus,textarea:focus,select:focus{border-color:#2A5DA8;box-shadow:0 0 0 3px rgba(42,93,168,.12)}
 #login-page{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg)}
 .lbox{background:var(--card);padding:44px 40px;border-radius:var(--r-lg);width:360px;border:1px solid var(--bd);box-shadow:var(--sh-md)}
 .lbox h1{font-size:calc(21px*var(--fs));font-weight:700;margin-bottom:4px;color:var(--tx);letter-spacing:-0.02em}
@@ -72,18 +72,19 @@ input:focus,textarea:focus,select:focus{border-color:var(--sub);box-shadow:none}
   body.sb-collapsed #sb-expand-btn{display:flex}
 }
 .sb-nav{flex:1;overflow-y:auto;padding:2px 0 10px}
-.nav-sec-title{font-size:calc(12px*var(--fs));font-weight:600;color:var(--lbl);padding:26px 14px 6px;letter-spacing:0;text-transform:none}
-.sb-nav>.nav-sec-title:first-child{padding-top:10px}
-.nv{display:flex;align-items:center;gap:9px;padding:8px 12px;margin:1px 6px;font-size:calc(16.5px*var(--fs));font-weight:500;cursor:pointer;transition:background .1s;border-radius:6px;color:var(--tx)}
+.nav-sec-title{font-size:calc(11.5px*var(--fs));font-weight:600;color:var(--lbl);margin:14px 14px 0;padding:16px 0 6px;border-top:1px solid #ECEEF0;letter-spacing:0;text-transform:none}
+.sb-nav>.nav-sec-title:first-child{margin-top:0;padding-top:10px;border-top:none}
+.nv{display:flex;align-items:center;gap:9px;padding:8px 12px;margin:1px 6px;font-size:calc(15.5px*var(--fs));font-weight:500;cursor:pointer;transition:background .1s;border-radius:6px;color:var(--tx)}
 .nv:hover{background:var(--hover)}
-.nv.active{background:var(--sel);color:var(--tx);font-weight:600}
-.nv-sub{display:flex;align-items:center;padding:6px 10px 6px 37px;margin:0 6px;font-size:calc(15.5px*var(--fs));font-weight:400;cursor:pointer;color:var(--sub);border-radius:6px;transition:background .1s}
+.nv.active{background:var(--sel);color:var(--tx);font-weight:600;position:relative}
+.nv.active::before{content:"";position:absolute;left:-5px;top:10px;bottom:10px;width:3px;border-radius:999px;background:#2E6845}
+.nv-sub{display:flex;align-items:center;padding:6px 10px 6px 37px;margin:0 6px;font-size:calc(14.5px*var(--fs));font-weight:400;cursor:pointer;color:var(--sub);border-radius:6px;transition:background .1s}
 .nv-sub:hover{background:var(--hover);color:var(--tx)}
 .nv-sub.active{background:var(--sel);color:var(--tx);font-weight:500}
 .nv svg{width:16px;height:16px;flex-shrink:0;opacity:.45}
 .nv-drag{opacity:0;transition:opacity .12s;font-size:calc(11px*var(--fs));color:var(--sub2);cursor:grab;margin-right:1px;flex-shrink:0}
 .nv:hover .nv-drag{opacity:1}
-.nv.active svg{opacity:.7}
+.nv.active svg{opacity:1;color:#2E6845}
 .nv-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .nv-label-input{outline:none}
 .sb-foot{padding:12px 14px;border-top:1px solid var(--bd);flex-shrink:0}
@@ -143,7 +144,7 @@ tr:hover td{background:var(--hover)}
 .cal-hd-title{font-size:calc(14px*var(--fs));font-weight:600;flex:1;text-align:left;display:flex;align-items:center;min-width:120px}
 .cal-hd-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .cal-nav{background:none;border:1px solid var(--bd);border-radius:var(--r-sm);width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:calc(22px*var(--fs));line-height:1;padding:0;color:var(--lbl);transition:background .1s}
-.cal-nav:hover{background:var(--hover)}
+.cal-nav:hover{background:var(--hover);color:#2A5DA8}
 .cal-grid-outer{border:1px solid var(--bd);border-radius:var(--r-md);overflow:hidden;transform:translateZ(0)}
 .cal-header-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--bd);background:var(--sb)}
 .cal-dn{padding:5px;text-align:center;font-size:calc(11.5px*var(--fs));font-weight:500;color:var(--sub)}
@@ -215,6 +216,37 @@ tr:hover td{background:var(--hover)}
 body.tbl-resizing{user-select:none}
 body.tbl-resizing *{cursor:inherit!important}
 .ws-issues-scroll thead th{position:sticky;top:0;background:#fff;z-index:1}
+/* ── 연간 플랜 ── (색은 NDS 키 컬러 그린/블루만, 나머지는 무채색) */
+.yp-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:4px 4px 28px}
+.yp-yb{display:inline-flex;align-items:center;gap:6px;background:none;border:none;cursor:pointer;color:var(--sub);font-size:calc(15px*var(--fs));font-weight:500;padding:8px 10px;border-radius:8px;line-height:1;letter-spacing:-0.02em;font-family:inherit}
+.yp-yb:hover{color:#2A5DA8}
+.yp-yb svg{width:calc(16px*var(--fs));height:calc(16px*var(--fs));flex:none}
+.yp-yb.l{justify-self:start}.yp-yb.r{justify-self:end}
+.yp-cy{position:relative;display:flex;align-items:center;justify-content:center;font-size:calc(28px*var(--fs));font-weight:700;color:var(--tx);line-height:1;letter-spacing:-0.03em}
+.yp-today{position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);white-space:nowrap;padding:0 11px;height:calc(26px*var(--fs));display:inline-flex;align-items:center;justify-content:center;border:1px solid #2E6845;border-radius:999px;background:#fff;color:#2E6845;font-size:calc(12px*var(--fs));font-weight:600;cursor:pointer;font-family:inherit;letter-spacing:0}
+.yp-today:hover{background:#2E6845;color:#fff}
+.yp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.yp-month{display:flex;flex-direction:column;height:calc(264px*var(--fs));padding-bottom:calc(16px*var(--fs));background:var(--card);border:1px solid #E9EBEE;border-radius:14px;overflow:hidden}
+.yp-month.cur{border-color:#2E6845}
+.yp-mh{flex:none;display:grid;grid-template-columns:calc(26px*var(--fs)) 1fr calc(26px*var(--fs));align-items:center;height:calc(54px*var(--fs));padding:0 calc(14px*var(--fs))}
+.yp-ml{grid-column:2;justify-self:center;display:inline-flex;align-items:center;justify-content:center;padding:calc(4px*var(--fs)) calc(10px*var(--fs));border:none;background:none;border-radius:8px;cursor:pointer;font-size:calc(15px*var(--fs));font-weight:700;color:var(--tx);line-height:1.2;font-family:inherit}
+.yp-ml:hover{background:#F2F4F6}
+.yp-month.cur .yp-ml{color:#2E6845}
+.yp-add{grid-column:3;justify-self:end;width:calc(26px*var(--fs));height:calc(26px*var(--fs));padding:0;display:inline-flex;align-items:center;justify-content:center;background:none;border:none;border-radius:8px;color:#9AA0A6;cursor:pointer}
+.yp-add:hover{background:#EEF3FB;color:#2A5DA8}
+.yp-add svg{width:calc(14px*var(--fs));height:calc(14px*var(--fs))}
+.yp-list{flex:none;height:calc(192px*var(--fs));overflow-y:scroll;display:flex;flex-direction:column;gap:calc(8px*var(--fs));padding:0 calc(4px*var(--fs)) 0 calc(14px*var(--fs));margin-right:calc(6px*var(--fs))}
+.yp-list::-webkit-scrollbar{width:10px}
+.yp-list::-webkit-scrollbar-track{background:transparent}
+.yp-list::-webkit-scrollbar-thumb{background:#D5D9DE;border:3px solid transparent;background-clip:padding-box;border-radius:6px}
+.yp-list::-webkit-scrollbar-thumb:hover{background:#2A5DA8;background-clip:padding-box}
+@-moz-document url-prefix(){.yp-list{scrollbar-width:thin;scrollbar-color:#D5D9DE transparent}}
+.yp-list:empty::before{content:"이슈 없음";margin:auto;font-size:calc(12px*var(--fs));color:#C4C8CD}
+.yp-item{flex:none;display:flex;align-items:center;justify-content:center;min-height:calc(32px*var(--fs));padding:calc(6px*var(--fs)) 10px;background:#F6F7F8;border-radius:9px;cursor:pointer;font-size:calc(12.5px*var(--fs));color:var(--tx);line-height:1.35}
+.yp-item:hover{background:#EEF1F4}
+.yp-item span{display:block;max-width:100%;text-align:center;white-space:pre-wrap;word-break:break-word}
+@media(max-width:1100px){.yp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:768px){.yp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.yp-today{position:static;transform:none;margin-left:8px}.yp-cy{font-size:24px}}
 .mini-cal{position:fixed;background:#fff;border:1px solid var(--bd);border-radius:var(--r-md);box-shadow:var(--sh-lg);z-index:3500;padding:14px;width:248px;display:none}
 .mini-cal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .mini-cal-nav{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--sub);font-size:calc(13px*var(--fs));cursor:pointer;border-radius:6px;padding:0;transition:background .12s,color .12s}
@@ -270,12 +302,12 @@ body.tbl-resizing *{cursor:inherit!important}
 .cal-cell.sat .dnum{color:#3366AA}
 .cal-hol{font-size:calc(10px*var(--fs));color:#E24B4A;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:1px}
 .cal-ev{font-size:calc(11.5px*var(--fs));font-weight:500;padding:1px 5px;border-radius:2px;margin-bottom:1px;overflow:hidden;word-break:break-word;white-space:normal;cursor:pointer}
-.ev-행사{background:#F0EFFC;color:#5B5BD6}
-.ev-미팅{background:#EEF6F1;color:var(--gr)}
-.ev-외근{background:#FEF5E9;color:var(--or)}
+.ev-행사{background:#EAF1FB;color:#2A5DA8}
+.ev-미팅{background:#E8F3EC;color:#2E6845}
+.ev-외근{background:#F0F1F3;color:#5F656C}
 .ev-휴가{background:#FEF0EF;color:var(--re)}
 .ev-공휴일{background:#FEF0EF;color:var(--re)}
-.ev-미정{background:#F2F1EE;color:#6B6862}
+.ev-미정{background:#F2F3F5;color:#6B7076}
 .dash-grid{display:grid;grid-template-columns:1fr 300px;gap:20px}
 .right-col{display:flex;flex-direction:column;gap:14px}
 .board-item{padding:10px 0;border-bottom:1px solid var(--bd);cursor:pointer}
@@ -304,7 +336,8 @@ body.tbl-resizing *{cursor:inherit!important}
 .sslot:hover{background:var(--hover)}
 .tabs{display:flex;border-bottom:1px solid var(--bd);margin-bottom:16px;gap:2px}
 .tab-btn{padding:7px 12px;font-size:calc(13px*var(--fs));font-weight:500;background:none;border:none;cursor:pointer;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .1s}
-.tab-btn.act{color:var(--tx);border-bottom-color:var(--tx);font-weight:600}
+.tab-btn:hover{color:#2A5DA8}
+.tab-btn.act{color:#2A5DA8;border-bottom-color:#2A5DA8;font-weight:600}
 .cmt{padding:10px 0;border-bottom:1px solid var(--bd)}
 .cmt:last-child{border-bottom:none}
 .cmt-meta{font-size:calc(11px*var(--fs));color:var(--sub);margin-bottom:3px}
@@ -552,6 +585,7 @@ body.tbl-resizing *{cursor:inherit!important}
       <div class="page" id="page-workschedule"></div>
       <div class="page" id="page-contentcal"></div>
       <div class="page" id="page-inventory"></div>
+      <div class="page" id="page-yearplan"></div>
       <div class="page" id="page-notice"></div>
       <div class="page" id="page-worklog"></div>
     </div>
@@ -613,6 +647,7 @@ const COLORS=[
 const S={
   user:null,page:'home',
   settlements:[],
+  yearPlan:[], // 연간 플랜 이슈 목록: {id,y(연도),m(월),text}
   etypeColors:{},
   // 콘텐츠 캘린더 전용 "종류" 목록/색상. 일정관리·프로젝트 캘린더의 etypes/etypeColors와는
   // 완전히 별도로 관리되어, 한쪽에서 종류를 추가/수정/삭제해도 다른 쪽에는 영향이 없음.
@@ -884,6 +919,7 @@ const ICONS={
   worklog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3H7.5a1.8 1.8 0 0 0-1.8 1.8v14.4A1.8 1.8 0 0 0 7.5 21h9a1.8 1.8 0 0 0 1.8-1.8V8.3Z"/><path d="M13.5 3v4.5a1 1 0 0 0 1 1H19M9 12.5h6M9 16h6"/></svg>',
   settlement:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h12v18.4l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6-2.4-1.6Z"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/></svg>',
   contentcal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M8 2.5v4M16 2.5v4M3.5 9.5h17"/><path d="M8 13.3h2.2M8 17h2.2M13.8 13.3H16M13.8 17H16"/></svg>',
+  yearplan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7.5 9.5h.01M12 9.5h.01M16.5 9.5h.01M7.5 14.5h.01M12 14.5h.01M16.5 14.5h.01" stroke-width="2.6"/></svg>',
   inventory:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>'
 };
 const PAGES=[
@@ -899,6 +935,7 @@ const PAGES=[
   {id:'notice',label:'인턴 공지',role:'all',section:'인턴관리',icon:ICONS.notice},
   {id:'worklog',label:'근무일지',role:'all',section:'인턴관리',icon:ICONS.worklog},
   {id:'inventory',label:'재고관리',role:'admin',section:'운영',icon:ICONS.inventory},
+  {id:'yearplan',label:'연간 플랜',role:'admin',section:'운영',icon:ICONS.yearplan},
 ];
 function _navVisibleOrdered(){
   let visible=PAGES.filter(p=>p.role==='all'||isAdmin());
@@ -1011,7 +1048,7 @@ function navigate(pg){
   document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
   const el=document.getElementById('page-'+pg);
   if(el)el.classList.add('active');
-  const titles={home:'홈 대시보드',schedule:'일정관리',employees:'직원 관리',board:'게시판',projects:'프로젝트 관리',settlement:'정산 리스트',interns:'인턴 목록',workschedule:'근무스케줄',notice:'인턴 공지',worklog:'근무일지',contentcal:'콘텐츠 캘린더',inventory:'재고관리'};
+  const titles={home:'홈 대시보드',schedule:'일정관리',employees:'직원 관리',board:'게시판',projects:'프로젝트 관리',settlement:'정산 리스트',interns:'인턴 목록',workschedule:'근무스케줄',notice:'인턴 공지',worklog:'근무일지',contentcal:'콘텐츠 캘린더',inventory:'재고관리',yearplan:'연간 플랜'};
   const roleBadge=allowed.role==='admin'?' <span style="display:inline-block;vertical-align:middle;margin-left:10px;padding:2px 9px;border-radius:999px;background:var(--hover);color:var(--lbl);font-size:calc(11px*var(--fs));font-weight:500;letter-spacing:0;position:relative;top:-1px">관리자 전용</span>':'';
   document.getElementById('pg-title').innerHTML=esc(navLabel(pg,titles[pg]||pg))+roleBadge;
   document.getElementById('sb').classList.remove('open');
@@ -1031,6 +1068,7 @@ function renderPage(pg){
   else if(pg==='projects')renderProjects();
   else if(pg==='settlement')renderSettlement();
   else if(pg==='inventory')renderInventory();
+  else if(pg==='yearplan')renderYearPlan();
 }
 
 // ─── HOLIDAY API ──────────────────────────────────
@@ -2074,9 +2112,9 @@ function refreshEtypeSelect(selectVal){
 // 새로 추가되는 종류에 씌울 파스텔톤 색상 팔레트. 기본 4종(행사/미팅/외근/휴가)은
 // 원래 정해진 CSS 색을 그대로 쓰고, 새로 추가/이름변경된 종류만 여기서 무작위로 배정함.
 const ETYPE_PALETTE=[
-  {bg:'#FDE8E8',tc:'#B5495B'},{bg:'#FFF4D6',tc:'#9A7B0A'},{bg:'#E3F6E5',tc:'#2F7A4D'},
-  {bg:'#E0F3FA',tc:'#2470A0'},{bg:'#EDE7F9',tc:'#6B4FA0'},{bg:'#FCE7F3',tc:'#A5347A'},
-  {bg:'#E8F0FE',tc:'#3B5BA5'},{bg:'#FBEEE6',tc:'#A15C2E'}
+  {bg:'#E8F3EC',tc:'#2E6845'},{bg:'#EAF1FB',tc:'#2A5DA8'},{bg:'#F0F1F3',tc:'#5F656C'},
+  {bg:'#D9ECE1',tc:'#1F5A39'},{bg:'#DCE8F8',tc:'#1F4E92'},{bg:'#E3E6EA',tc:'#3E434A'},
+  {bg:'#E0F1F1',tc:'#1F6B6B'},{bg:'#E9EEF7',tc:'#44587F'}
 ];
 function assignRandomEtypeColor(name){
   if(!S.etypeColors)S.etypeColors={};
@@ -5513,6 +5551,164 @@ function pPickIcon(postId){const icons='🗃📁📂🚀🎯💡🔧📊📋🏆
 // 원래 한 줄로만 표시되는 한계가 있어서 이 방식으로 바꿈). 입력할 때마다 전체를
 // 다시 그리면 커서 위치가 튀므로, 텍스트 칸은 blur(포커스 아웃) 시점에만 저장함.
 let _stTab='pending'; // 'pending'(정산 리스트) | 'done'(정산 완료)
+// ─── 연간 플랜 (관리자 전용) ────────────────────────
+// 12개 월 박스 + 각 월에 이슈(한 줄 메모) 추가/수정/삭제. 이슈가 많아지면 월 박스 안에서만 스크롤됨(월 제목은 고정).
+let _ypYear=new Date().getFullYear();
+let _ypEdit=null; // 지금 열려 있는 모달이 가리키는 {m,id}
+const _YP_PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+function renderYearPlan(){
+  const p=document.getElementById('page-yearplan');if(!p)return;
+  if(!Array.isArray(S.yearPlan))S.yearPlan=[];
+  const now=new Date(),curY=now.getFullYear(),curM=now.getMonth()+1;
+  const q=t=>esc(t).replace(/"/g,'&quot;');
+  let boxes='';
+  for(let m=1;m<=12;m++){
+    const items=S.yearPlan.filter(x=>x.y===_ypYear&&x.m===m).sort((a,b)=>a.id-b.id);
+    const cur=_ypYear===curY&&m===curM;
+    boxes+=`<div class="yp-month${cur?' cur':''}">
+      <div class="yp-mh"><button class="yp-ml" title="${m}월 달력 보기" onclick="ypCal(${m})">${m}월</button><button class="yp-add" title="이슈 추가" onclick="ypOpen(${m})">${_YP_PLUS}</button></div>
+      <div class="yp-list">${items.map(i=>`<div class="yp-item" title="${q(i.text+(i.detail?"\n\n"+i.detail:""))}" onclick="ypOpen(${m},'${i.id}')"><span>${esc(i.text)}</span></div>`).join('')}</div>
+    </div>`;
+  }
+  const chevL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
+  const chevR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+  p.innerHTML=`<div class="yp-head">
+    <button class="yp-yb l" onclick="ypGo(-1)">${chevL}<span>${_ypYear-1}</span></button>
+    <div class="yp-cy"><span>${_ypYear}</span>${_ypYear!==curY?'<button class="yp-today" onclick="ypToday()">올해</button>':''}</div>
+    <button class="yp-yb r" onclick="ypGo(1)"><span>${_ypYear+1}</span>${chevR}</button>
+  </div>
+  <div class="yp-grid">${boxes}</div>`;
+}
+function ypGo(d){_ypYear+=d;renderYearPlan();}
+function ypToday(){_ypYear=new Date().getFullYear();renderYearPlan();}
+function ypOpen(m,id){
+  const it=id?S.yearPlan.find(x=>String(x.id)===String(id)):null;
+  if(id&&!it)return;
+  _ypEdit={m,id:id||null};
+  showModal(`<div class="mo-hd"><h3>${_ypYear}년 ${m}월 이슈 ${it?'수정':'추가'}</h3><button class="mo-cl" onclick="closeModal()">×</button></div>
+  <div class="mo-bd">
+    <div class="fr"><label>이슈 <span style="color:var(--sub);font-weight:400">(Enter로 줄바꿈, Cmd/Ctrl+Enter로 저장)</span></label><textarea id="yp-text" rows="3" placeholder="이슈 내용" style="resize:vertical;line-height:1.5" onkeydown="if(event.key==='Enter'&&(event.metaKey||event.ctrlKey)&&!event.isComposing){event.preventDefault();ypSave();}">${esc(it?it.text:'')}</textarea></div>
+    <div class="fr"><label>상세 내용</label><textarea id="yp-detail" rows="8" placeholder="상세 내용을 자유롭게 적어주세요" style="resize:vertical;line-height:1.6">${esc(it&&it.detail?it.detail:'')}</textarea></div>
+  </div>
+  <div class="mo-ft">${it?'<button class="btn btn-d" style="margin-right:auto" onclick="ypDelete()">삭제</button>':''}<button class="btn btn-o" onclick="closeModal()">취소</button>
+  <button class="btn btn-p" onclick="ypSave()">${it?'저장':'추가'}</button></div>`,'sm');
+  setTimeout(()=>{const i=document.getElementById('yp-text');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}},30);
+}
+function ypSave(){
+  if(!_ypEdit)return;
+  const text=(document.getElementById('yp-text').value||'').replace(/\r/g,'').trim();
+  if(!text){document.getElementById('yp-text').focus();return;}
+  const detail=(document.getElementById('yp-detail').value||'').replace(/\r/g,'').trim();
+  let savedId;
+  if(_ypEdit.id){const it=S.yearPlan.find(x=>String(x.id)===String(_ypEdit.id));if(it){it.text=text;it.detail=detail;savedId=it.id;}}
+  else{savedId=_ypNewId();S.yearPlan.push({id:savedId,y:_ypYear,m:_ypEdit.m,text,detail});}
+  _ypEdit=null;closeModal();renderYearPlan();
+  if(savedId!==undefined)_ypSave(savedId);
+}
+// 월 이름을 누르면 그 달의 달력을 팝업으로 보여줌 (공휴일 표시, 오늘 강조, 좌우 화살표로 달 이동)
+let _ypCal=null;
+function ypCal(m){_ypCal={y:_ypYear,m};ypCalRender();}
+function ypCalMove(d){
+  let y=_ypCal.y,m=_ypCal.m+d;
+  if(m<1){m=12;y--;}else if(m>12){m=1;y++;}
+  _ypCal={y,m};ypCalRender();
+}
+function ypCalRender(){
+  if(!_ypCal)return;
+  const {y,m}=_ypCal;
+  const ym=`${y}-${p2(m)}`;
+  if(S.holidayCache[ym]===undefined){
+    fetchHolidays(y,m).then(()=>{if(_ypCal&&_ypCal.y===y&&_ypCal.m===m&&document.getElementById('yp-cal-body'))ypCalRender();}).catch(()=>{});
+  }
+  // 일정관리 화면과 같은 달력 그리드를 그대로 사용(일정 막대·종류별 색·공휴일·오늘 표시 동일). 여기서는 보기 전용.
+  const grid=buildMonthGridHtml(S.events||[],new Date(y,m-1,1),()=>'',()=>'',false,undefined,null);
+  const chevL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><polyline points="15 18 9 12 15 6"/></svg>';
+  const chevR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg>';
+  showModal(`<div class="mo-hd"><div style="display:flex;align-items:center;gap:10px"><button class="cal-nav" onclick="ypCalMove(-1)">${chevL}</button><h3 style="min-width:104px;text-align:center">${y}년 ${m}월</h3><button class="cal-nav" onclick="ypCalMove(1)">${chevR}</button></div><button class="mo-cl" onclick="closeModal()">×</button></div>
+  <div class="mo-bd" id="yp-cal-body" style="padding-top:16px">${grid}<div style="margin-top:10px;font-size:calc(11.5px*var(--fs));color:var(--sub);text-align:center">일정관리에 등록된 일정이 표시됩니다 (보기 전용)</div></div>`,'xl');
+}
+// ─── 연간 플랜 저장 방식: 이슈 하나하나를 yearPlanItems 컬렉션에 별도 문서로 저장 ──
+// (일정관리와 같은 방식 — 관리자 여러 명이 동시에 서로 다른 이슈를 추가/수정해도 서로 덮어쓰지 않음)
+let _ypSaveTimer=null;
+let _ypDirty=new Set();
+let _ypSaveVersion=0;
+function _ypNewId(){return 'yp'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function _ypSave(id){
+  _ypSaveVersion++;
+  if(id!==undefined)_ypDirty.add(String(id));
+  if(_ypSaveTimer)clearTimeout(_ypSaveTimer);
+  _ypSaveTimer=setTimeout(saveYearPlanData,1500);
+}
+async function saveYearPlanData(){
+  _ypSaveTimer=null;
+  const ids=[..._ypDirty];_ypDirty.clear();
+  try{
+    const db=window._db;
+    if(!db) throw new Error('Firebase 미준비');
+    const batch=db.batch();
+    ids.forEach(id=>{
+      const it=S.yearPlan.find(x=>String(x.id)===id);
+      if(it)batch.set(db.collection('yearPlanItems').doc(id),it);
+    });
+    await batch.commit();
+    hideSaveFailBanner();
+    try{localStorage.setItem('nds_yearplan',JSON.stringify(S.yearPlan));}catch{}
+  }catch(e){
+    ids.forEach(id=>_ypDirty.add(id));
+    try{localStorage.setItem('nds_yearplan',JSON.stringify(S.yearPlan));}catch{}
+    console.warn('연간 플랜 Firestore 저장 실패, localStorage 백업 사용:', e);
+    showSaveFailBanner();
+  }
+}
+// 처음 한 번: 예전 방식(appdata/main 문서 안의 yearPlan 배열)으로 저장돼 있던 이슈를 새 컬렉션으로 옮김
+async function migrateYearPlanToCollection(){
+  try{
+    const db=window._db;
+    const batch=db.batch();
+    S.yearPlan.forEach(it=>batch.set(db.collection('yearPlanItems').doc(String(it.id)),it));
+    await batch.commit();
+    console.log('✅ 연간 플랜 데이터 마이그레이션 완료 (이슈마다 별도 문서로 전환)');
+  }catch(e){
+    console.warn('연간 플랜 마이그레이션 실패, 다음 접속 때 다시 시도됩니다:', e);
+  }
+}
+async function loadYearPlanData(retried){
+  try{
+    const db=window._db;
+    if(!db){
+      if(!retried){await new Promise(r=>setTimeout(r,1000));return loadYearPlanData(true);}
+      throw new Error('Firebase 미준비');
+    }
+    const snap=await db.collection('yearPlanItems').get();
+    if(!snap.empty){
+      S.yearPlan=snap.docs.map(d=>d.data());
+    } else {
+      const oldSnap=await db.collection('appdata').doc('main').get();
+      const old=oldSnap.exists?(oldSnap.data().yearPlan||[]):[];
+      if(old.length){
+        S.yearPlan=old;
+        await migrateYearPlanToCollection();
+      } else {
+        try{const raw=localStorage.getItem('nds_yearplan');if(raw)S.yearPlan=JSON.parse(raw);}catch{}
+        if(S.yearPlan.length)await migrateYearPlanToCollection();
+      }
+    }
+  }catch(e){
+    if(!retried){await new Promise(r=>setTimeout(r,1000));return loadYearPlanData(true);}
+    try{const raw=localStorage.getItem('nds_yearplan');if(raw)S.yearPlan=JSON.parse(raw);}catch{}
+    console.warn('연간 플랜 Firestore 로드 실패(재시도 후에도), localStorage 사용:', e);
+  }
+}
+function ypDelete(){
+  if(!_ypEdit||!_ypEdit.id)return;
+  if(!confirm('이 이슈를 삭제하시겠습니까?'))return;
+  const delId=_ypEdit.id;
+  S.yearPlan=S.yearPlan.filter(x=>String(x.id)!==String(delId));
+  _ypDirty.delete(String(delId));
+  { const db=window._db; if(db){db.collection('yearPlanItems').doc(String(delId)).delete().catch(e=>console.warn('연간 플랜 삭제(서버) 실패:',e));} }
+  try{localStorage.setItem('nds_yearplan',JSON.stringify(S.yearPlan));}catch{}
+  _ypEdit=null;closeModal();renderYearPlan();
+}
 function renderSettlement(){
   const p=document.getElementById('page-settlement');
   const list=S.settlements.filter(s=>_stTab==='pending'?!s.done:!!s.done);
@@ -5740,6 +5936,7 @@ async function loadAppData(){
   await loadContentCalData();
   await loadEventData();
   await loadEmployeeData();
+  await loadYearPlanData();
   migrateSchedHistoryToWeekKey();
   // 예전 버전에서 자동으로 만들어졌던 빈 정산 행을 1회 정리
   if(Array.isArray(S.settlements)){
@@ -5865,6 +6062,8 @@ async function _initApp(){
     saveEventData();
     if(_empSaveTimer){clearTimeout(_empSaveTimer);_empSaveTimer=null;}
     saveEmployeeData();
+    if(_ypSaveTimer){clearTimeout(_ypSaveTimer);_ypSaveTimer=null;}
+    saveYearPlanData();
   }
   // 30초마다 자동저장하기 '직전'에, 서버의 최신 데이터를 먼저 한 번 당겨와 화면에 반영함.
   // (예전엔 이 브라우저가 기억하는 걸 무조건 통째로 덮어써서, 방치해둔 탭이 뒤늦게 저장될 때
@@ -5933,6 +6132,11 @@ async function _initApp(){
           const seVersionBefore=_seSaveVersion;
           const seSnap=await db.collection('scheduleEvents').get();
           if(!_seSaveTimer&&_seSaveVersion===seVersionBefore){S.events=seSnap.docs.map(d=>d.data());}
+        }
+        if(S.page!=='yearplan'&&!_ypSaveTimer){
+          const ypVersionBefore=_ypSaveVersion;
+          const ypSnap=await db.collection('yearPlanItems').get();
+          if(!_ypSaveTimer&&_ypSaveVersion===ypVersionBefore){S.yearPlan=ypSnap.docs.map(d=>d.data());}
         }
         if(S.page!=='employees'&&!_empSaveTimer){
           const empVersionBefore=_empSaveVersion;
