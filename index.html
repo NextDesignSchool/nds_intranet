@@ -244,6 +244,14 @@ body.tbl-resizing *{cursor:inherit!important}
 .yp-list:empty::before{content:"이슈 없음";margin:auto;font-size:calc(12px*var(--fs));color:#C4C8CD}
 .yp-item{flex:none;display:flex;align-items:center;justify-content:center;min-height:calc(32px*var(--fs));padding:calc(6px*var(--fs)) 10px;background:#F6F7F8;border-radius:9px;cursor:pointer;font-size:calc(12.5px*var(--fs));color:var(--tx);line-height:1.35}
 .yp-item:hover{background:#EEF1F4}
+.yp-item[draggable="true"]{cursor:grab}
+.yp-item[draggable="true"]:active{cursor:grabbing}
+.yp-item.dragging{opacity:.4}
+.yp-item{position:relative}
+.yp-item.drop-before::before,.yp-item.drop-after::after{content:"";position:absolute;left:4px;right:4px;height:2px;border-radius:2px;background:#2A5DA8}
+.yp-item.drop-before::before{top:-2px}
+.yp-item.drop-after::after{bottom:-2px}
+.yp-month.dragover{border-color:#2A5DA8;box-shadow:0 0 0 3px rgba(42,93,168,.12)}
 .yp-item span{display:block;max-width:100%;text-align:center;white-space:pre-wrap;word-break:break-word}
 @media(max-width:1100px){.yp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:768px){.yp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.yp-today{position:static;transform:none;margin-left:8px}.yp-cy{font-size:24px}}
@@ -5564,11 +5572,11 @@ function renderYearPlan(){
   const q=t=>esc(t).replace(/"/g,'&quot;');
   let boxes='';
   for(let m=1;m<=12;m++){
-    const items=S.yearPlan.filter(x=>x.y===_ypYear&&x.m===m).sort((a,b)=>a.id-b.id);
+    const items=S.yearPlan.filter(x=>x.y===_ypYear&&x.m===m).sort(_ypCmp);
     const cur=_ypYear===curY&&m===curM;
-    boxes+=`<div class="yp-month${cur?' cur':''}">
+    boxes+=`<div class="yp-month${cur?' cur':''}" ondragover="ypDragOver(event,this)" ondragleave="this.classList.remove('dragover')" ondrop="ypDrop(event,${m},this)">
       <div class="yp-mh"><button class="yp-ml" title="${m}월 달력 보기" onclick="ypCal(${m})">${m}월</button><button class="yp-add" title="이슈 추가" onclick="ypOpen(${m})">${_YP_PLUS}</button></div>
-      <div class="yp-list">${items.map(i=>`<div class="yp-item" title="${q(i.text+(i.detail?"\n\n"+i.detail:""))}" onclick="ypOpen(${m},'${i.id}')"><span>${esc(i.text)}</span></div>`).join('')}</div>
+      <div class="yp-list">${items.map(i=>`<div class="yp-item" data-id="${i.id}" draggable="true" ondragstart="ypDragStart(event,'${i.id}')" ondragend="ypDragEnd()" title="${q(i.text+(i.detail?"\n\n"+i.detail:""))}" onclick="ypOpen(${m},'${i.id}')"><span>${esc(i.text)}</span></div>`).join('')}</div>
     </div>`;
   }
   const chevL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
@@ -5579,6 +5587,71 @@ function renderYearPlan(){
     <button class="yp-yb r" onclick="ypGo(1)"><span>${_ypYear+1}</span>${chevR}</button>
   </div>
   <div class="yp-grid">${boxes}</div>`;
+}
+// 숫자 id(예전 데이터)가 먼저, 그 다음 문자열 id(등록 시각 순)
+function _ypCmp(a,b){
+  const ao=typeof a.ord==='number',bo=typeof b.ord==='number';
+  if(ao&&bo&&a.ord!==b.ord)return a.ord-b.ord;
+  if(ao!==bo)return ao?-1:1; // 순서를 한 번이라도 바꾼 이슈가 위, 새로 만든 이슈는 맨 아래
+  const an=typeof a.id==='number',bn=typeof b.id==='number';
+  if(an&&bn)return a.id-b.id;
+  if(an)return -1;if(bn)return 1;
+  return String(a.id)<String(b.id)?-1:String(a.id)>String(b.id)?1:0;
+}
+// 이슈를 끌어다 다른 달 박스에 놓으면 그 달로 이동
+let _ypDragId=null;
+function ypDragStart(ev,id){
+  _ypDragId=String(id);
+  try{ev.dataTransfer.effectAllowed='move';ev.dataTransfer.setData('text/plain',_ypDragId);}catch{}
+  const el=ev.currentTarget;setTimeout(()=>el&&el.classList.add('dragging'),0);
+}
+function ypDragEnd(){
+  _ypDragId=null;
+  document.querySelectorAll('.yp-item.dragging,.yp-month.dragover').forEach(e=>e.classList.remove('dragging','dragover'));
+}
+function _ypClearMarks(){
+  document.querySelectorAll('.yp-item.drop-before,.yp-item.drop-after').forEach(e=>e.classList.remove('drop-before','drop-after'));
+}
+// 마우스가 올라간 이슈의 위쪽 절반이면 "그 앞", 아래쪽 절반이면 "그 뒤"에 들어감
+function _ypTarget(ev,box){
+  const el=ev.target.closest?ev.target.closest('.yp-item'):null;
+  if(!el||!box.contains(el)||el.classList.contains('dragging'))return null;
+  const r=el.getBoundingClientRect();
+  return {el,after:ev.clientY>r.top+r.height/2};
+}
+function ypDragOver(ev,box){
+  if(_ypDragId===null)return;
+  ev.preventDefault();
+  try{ev.dataTransfer.dropEffect='move';}catch{}
+  box.classList.add('dragover');
+  _ypClearMarks();
+  const t=_ypTarget(ev,box);
+  if(t)t.el.classList.add(t.after?'drop-after':'drop-before');
+}
+function ypDrop(ev,m,box){
+  ev.preventDefault();
+  const t=_ypTarget(ev,box);
+  box.classList.remove('dragover');_ypClearMarks();
+  const id=_ypDragId;_ypDragId=null;
+  if(id===null)return;
+  const it=S.yearPlan.find(x=>String(x.id)===id);
+  if(!it)return;
+  const list=S.yearPlan.filter(x=>x.y===_ypYear&&x.m===m&&String(x.id)!==id).sort(_ypCmp);
+  let idx=list.length;
+  if(t){
+    const ti=list.findIndex(x=>String(x.id)===t.el.dataset.id);
+    if(ti>=0)idx=ti+(t.after?1:0);
+  }
+  if(it.m===m&&list.length+1>0){
+    // 같은 달에서 제자리에 놓은 경우는 아무것도 하지 않음
+    const cur=S.yearPlan.filter(x=>x.y===_ypYear&&x.m===m).sort(_ypCmp);
+    const before=cur.findIndex(x=>String(x.id)===id);
+    if(before===idx)return;
+  }
+  it.m=m;
+  list.splice(idx,0,it);
+  list.forEach((x,i)=>{if(x.ord!==i||x===it){x.ord=i;_ypSave(x.id);}});
+  renderYearPlan();
 }
 function ypGo(d){_ypYear+=d;renderYearPlan();}
 function ypOpen(m,id){
